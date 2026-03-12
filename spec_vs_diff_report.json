@@ -1,0 +1,84 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-09T19:44:28.921Z",
+  "summary": "Most frontend requirements for prompt building (fields, presets, advanced section, prompt actions), theming, Internet Identity sign-in gating, saving/listing/deleting prompts, and rendering the generated logo/hero images appear implemented. However, prompt history management is missing rename/title editing, and the backend persistence/upgrade-safe stable storage requirement is not evidenced in the diff. Some extra functionality (user profiles, admin/access-control secret initialization, footer marketing link) appears added beyond the request.",
+  "missing_requirements": [
+    {
+      "id": "REQ-4",
+      "requirement": "History list supports view/manage including rename/title editing of saved prompts.",
+      "reason": "The history UI shows saved prompts with Load and Delete actions, but no rename/edit-title control is shown, and no hook/backend method for renaming is evidenced.",
+      "evidence": [
+        "frontend/src/components/history/PromptHistory.tsx",
+        "frontend/src/hooks/usePromptHistory.ts",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Data persists across canister upgrades using stable storage patterns appropriate for Motoko.",
+      "reason": "backend/main.mo declares prompt/profile maps as in-memory `let` values and the diff excerpt shows no `stable` variables or explicit preupgrade/postupgrade hooks; persistence across upgrades is not evidenced.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "User profile system (profile setup modal + backend profile storage and profile methods).",
+      "reason": "BuildRequest only asks for Internet Identity auth and per-user saved prompt history; it does not request user profiles or a mandatory profile setup flow.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/components/auth/ProfileSetupModal.tsx",
+        "frontend/src/hooks/useUserProfile.ts",
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "description": "Custom access-control/admin initialization via secret parameter and authorization mixins.",
+      "reason": "BuildRequest specifies only Internet Identity authentication and prompt storage; it does not request an admin/permission system or secret-token initialization.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    },
+    {
+      "description": "Caffeine.ai promotional footer link with tracking parameters.",
+      "reason": "Not requested in the BuildRequest UI/UX requirements.",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.78,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/auth/LoginButton.tsx",
+    "frontend/src/components/auth/ProfileSetupModal.tsx",
+    "frontend/src/components/history/PromptHistory.tsx",
+    "frontend/src/components/layout/Header.tsx",
+    "frontend/src/components/layout/Hero.tsx",
+    "frontend/src/components/prompt-builder/AdvancedSection.tsx",
+    "frontend/src/components/prompt-builder/PromptActions.tsx",
+    "frontend/src/components/prompt-builder/PromptBuilderPage.tsx",
+    "frontend/src/components/prompt-builder/SavePromptPanel.tsx",
+    "frontend/src/components/prompt-builder/presets.ts",
+    "frontend/src/components/prompt-builder/promptActions.ts",
+    "frontend/src/components/prompt-builder/promptFormatter.ts",
+    "frontend/src/components/prompt-builder/types.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/usePromptHistory.ts",
+    "frontend/src/hooks/useUserProfile.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

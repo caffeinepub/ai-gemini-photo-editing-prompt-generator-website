@@ -1,0 +1,20 @@
+{
+  "frontend/src/App.tsx": "Main application component that wraps the app with ThemeProvider, renders Header, Hero, PromptBuilderPage, footer with attribution, ProfileSetupModal, and Toaster for notifications.",
+  "frontend/src/components/layout/Header.tsx": "Header component displaying the logo, app title/subtitle, and LoginButton in a sticky navigation bar.",
+  "frontend/src/components/layout/Hero.tsx": "Hero section with headline, description, feature badges, and hero illustration image displayed in a responsive grid layout.",
+  "frontend/src/components/auth/LoginButton.tsx": "Login/logout button component using Internet Identity with loading states and query cache clearing on logout.",
+  "frontend/src/components/auth/ProfileSetupModal.tsx": "Modal dialog that prompts authenticated users without a profile to enter their name for profile setup, using standard Dialog component without custom close button hiding.",
+  "frontend/src/components/prompt-builder/PromptBuilderPage.tsx": "Main prompt builder page with form inputs, preset selection, advanced options, generated prompt display, save panel, and history sidebar in a responsive layout.",
+  "frontend/src/components/prompt-builder/types.ts": "TypeScript types and default values for the prompt form data structure including all main and advanced fields.",
+  "frontend/src/components/prompt-builder/presets.ts": "Preset template definitions for common photo editing scenarios (portrait, background, product, color grade, object removal, upscale) with pre-filled defaults.",
+  "frontend/src/components/prompt-builder/promptFormatter.ts": "Utility function that formats structured form data into a consolidated plain-text Gemini photo-editing prompt string.",
+  "frontend/src/components/prompt-builder/AdvancedSection.tsx": "Collapsible section component containing advanced prompt options (camera/lens, aspect ratio, output quality, step-by-step instructions).",
+  "frontend/src/components/prompt-builder/PromptActions.tsx": "Action buttons for copying prompt to clipboard, downloading as text file, and resetting the form with toast notifications.",
+  "frontend/src/components/prompt-builder/promptActions.ts": "Utility functions for clipboard copy (with fallback) and downloading text content as a file.",
+  "frontend/src/components/prompt-builder/SavePromptPanel.tsx": "Panel for authenticated users to save prompts with a title, or displays sign-in prompt for unauthenticated users.",
+  "frontend/src/components/history/PromptHistory.tsx": "Sidebar component displaying saved prompts list with load and delete actions, or sign-in prompt for unauthenticated users.",
+  "frontend/src/hooks/useUserProfile.ts": "React Query hooks for fetching and saving user profiles with proper loading state handling to prevent modal flash.",
+  "frontend/src/hooks/usePromptHistory.ts": "React Query hooks for listing, getting, saving, and deleting prompts with authentication checks and cache invalidation.",
+  "frontend/src/index.css": "Global styles with warm neutral OKLCH color system for light and dark modes, avoiding blue/purple palette.",
+  "frontend/tailwind.config.js": "Tailwind configuration with custom font families (Inter, JetBrains Mono) and extended theme tokens for the warm neutral design system."
+}

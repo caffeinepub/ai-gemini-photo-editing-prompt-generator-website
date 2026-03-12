@@ -1,0 +1,163 @@
+{
+  "kind": "build_request",
+  "title": "AI Gemini photo-editing prompt generator website",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a responsive single-page UI that lets a user generate a Gemini photo-editing prompt from structured inputs, including: edit goal/description, subject details, desired style, lighting, composition/crop, color/tone, realism level, constraints (what must not change), and optional negative instructions; then render the generated prompt as editable plain text.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a ai gemini photo editing prompt generator website."
+        ]
+      },
+      "acceptanceCriteria": [
+        "The page contains a form with clearly labeled fields for the main prompt components (goal, subject, style, lighting, composition/crop, color/tone, realism, constraints, negative instructions).",
+        "Submitting/previewing generates a single consolidated prompt string formatted for Gemini photo editing (plain text).",
+        "The generated prompt is shown in a text area that the user can further edit manually.",
+        "Layout works on mobile and desktop (no horizontal overflow, form sections stack appropriately)."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Add prompt quality helpers: preset templates (e.g., Portrait Retouch, Background Remove/Replace, Product Photo Cleanup, Color Grade, Object Removal, Upscale/Sharpen) and an advanced section for optional parameters (camera/lens metadata, aspect ratio, output quality notes, step-by-step edit instructions).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a ai gemini photo editing prompt generator website."
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can select a preset template which pre-fills relevant fields and/or switches the form to an appropriate configuration.",
+        "An Advanced section can be expanded/collapsed and contains additional optional fields.",
+        "Switching presets does not break the generated prompt; user can still customize fields afterward."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Provide actions on the generated prompt: Copy to clipboard, Download as .txt, and Clear/Reset form.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a ai gemini photo editing prompt generator website."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Copy button copies the current generated prompt text and shows a clear success state in the UI.",
+        "Download button saves a .txt file containing the current prompt text.",
+        "Reset clears inputs back to defaults (or current preset defaults) and clears the generated output as appropriate."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement Internet Identity sign-in UI and, when signed in, allow users to save generated prompts to their account and view/manage a history list (view, rename/title, delete).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a ai gemini photo editing prompt generator website."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Unauthenticated users can generate prompts but cannot save them; UI clearly indicates sign-in to save.",
+        "Authenticated users can save a prompt with a title and timestamp.",
+        "A History section lists saved prompts for the signed-in user, supports loading a saved prompt back into the editor, and supports deleting entries.",
+        "Saved prompts persist across refresh/reload for the same Internet Identity."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Backend: add persistent storage in the single Motoko actor for per-user saved prompts, keyed by caller principal, with methods to create/list/get/delete prompts.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a ai gemini photo editing prompt generator website."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes authenticated methods to save and list prompts for the caller principal.",
+        "Backend prevents one principal from reading or deleting another principal’s prompts.",
+        "Data persists across canister upgrades using stable storage patterns appropriate for Motoko."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add a coherent, distinctive visual theme and apply it consistently across the app (typography, spacing, color palette, component styling). Theme must avoid the default blue/purple gradient look.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a ai gemini photo editing prompt generator website."
+        ]
+      },
+      "acceptanceCriteria": [
+        "App uses a consistent theme (e.g., warm neutral + accent) across form controls, buttons, and layout sections.",
+        "The visual design avoids a blue/purple-dominant palette.",
+        "Key sections (form, output, history) are visually separated with consistent spacing and hierarchy."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Add generated static image assets (logo + simple hero/illustration) and render them in the UI from frontend/public/assets/generated.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a ai gemini photo editing prompt generator website."
+        ]
+      },
+      "acceptanceCriteria": [
+        "The app displays the generated logo in the header/navigation area.",
+        "The app displays a hero/illustration image in the main page layout.",
+        "Images are served as static assets from frontend/public/assets/generated (no backend image routing)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Use React + TypeScript with Tailwind and React Query on the frontend.",
+    "Use a single Motoko actor for the backend; do not introduce additional backend services.",
+    "Do not edit any files under frontend/src/components/ui or other immutablePaths; compose them instead.",
+    "Only Internet Identity is used for authentication (no third-party auth)."
+  ],
+  "nonGoals": [
+    "Do not call or integrate the real Gemini API or any external AI service; this app generates prompts only.",
+    "No real-time collaboration, chat, or WebSocket features.",
+    "No external database or third-party storage integration."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Minimal modern logo mark combining a camera aperture and a magic-wand sparkle in warm neutrals (logo.dim_512x512.png)",
+      "Wide hero illustration of a photo editing workspace with sliders and a prompt text panel, flat/vector style, warm neutral palette (hero.dim_1600x900.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

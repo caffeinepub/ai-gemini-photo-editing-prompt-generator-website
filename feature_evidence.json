@@ -1,0 +1,137 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-responsive-single-page-ui-that-lets-a-user-generate-a-gemini-photo-editing-prompt-from-structured-inputs-including-edit-goal-description-subject-details-desired-style-lighting-composition-crop-color-tone-realism-level-constraints-what-must-not-change-and-optional-negative-instructions-then-render-the-generated-prompt-as-editable-plain-text",
+      "featureTitle": "Create a responsive single-page UI that lets a user generate a Gemini photo-editing prompt from structured inputs, including: edit goal/description, subject details, desired style, lighting, composition/crop, color/tone, realism level, constraints (what must not change), and optional negative instructions; then render the generated prompt as editable plain text.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/prompt-builder/PromptBuilderPage.tsx",
+        "frontend/src/components/prompt-builder/promptFormatter.ts",
+        "frontend/src/components/prompt-builder/types.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-prompt-quality-helpers-preset-templates-e-g-portrait-retouch-background-remove-replace-product-photo-cleanup-color-grade-object-removal-upscale-sharpen-and-an-advanced-section-for-optional-parameters-camera-lens-metadata-aspect-ratio-output-quality-notes-step-by-step-edit-instructions",
+      "featureTitle": "Add prompt quality helpers: preset templates (e.g., Portrait Retouch, Background Remove/Replace, Product Photo Cleanup, Color Grade, Object Removal, Upscale/Sharpen) and an advanced section for optional parameters (camera/lens metadata, aspect ratio, output quality notes, step-by-step edit instructions).",
+      "files": [
+        "frontend/src/components/prompt-builder/AdvancedSection.tsx",
+        "frontend/src/components/prompt-builder/PromptBuilderPage.tsx",
+        "frontend/src/components/prompt-builder/presets.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-provide-actions-on-the-generated-prompt-copy-to-clipboard-download-as-txt-and-clear-reset-form",
+      "featureTitle": "Provide actions on the generated prompt: Copy to clipboard, Download as .txt, and Clear/Reset form.",
+      "files": [
+        "frontend/src/components/prompt-builder/PromptActions.tsx",
+        "frontend/src/components/prompt-builder/PromptBuilderPage.tsx",
+        "frontend/src/components/prompt-builder/promptActions.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-internet-identity-sign-in-ui-and-when-signed-in-allow-users-to-save-generated-prompts-to-their-account-and-view-manage-a-history-list-view-rename-title-delete",
+      "featureTitle": "Implement Internet Identity sign-in UI and, when signed in, allow users to save generated prompts to their account and view/manage a history list (view, rename/title, delete).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/auth/LoginButton.tsx",
+        "frontend/src/components/auth/ProfileSetupModal.tsx",
+        "frontend/src/components/history/PromptHistory.tsx",
+        "frontend/src/components/prompt-builder/PromptBuilderPage.tsx",
+        "frontend/src/components/prompt-builder/SavePromptPanel.tsx",
+        "frontend/src/hooks/usePromptHistory.ts",
+        "frontend/src/hooks/useUserProfile.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-coherent-distinctive-visual-theme-and-apply-it-consistently-across-the-app-typography-spacing-color-palette-component-styling-theme-must-avoid-the-default-blue-purple-gradient-look",
+      "featureTitle": "Add a coherent, distinctive visual theme and apply it consistently across the app (typography, spacing, color palette, component styling). Theme must avoid the default blue/purple gradient look.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-generated-static-image-assets-logo-simple-hero-illustration-and-render-them-in-the-ui-from-frontend-public-assets-generated",
+      "featureTitle": "Add generated static image assets (logo + simple hero/illustration) and render them in the UI from frontend/public/assets/generated.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/Header.tsx",
+        "frontend/src/components/layout/Hero.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

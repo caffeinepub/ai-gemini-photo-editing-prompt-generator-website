@@ -1,0 +1,195 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Gemini Photo-Editing Prompt Generator (Frontend)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Build a responsive single-page prompt-builder form and generate a consolidated Gemini photo-editing prompt shown as editable plain text.",
+      "acceptanceCriteria": [
+        "The page contains a form with clearly labeled fields for the main prompt components (goal, subject, style, lighting, composition/crop, color/tone, realism, constraints, negative instructions).",
+        "Submitting/previewing generates a single consolidated prompt string formatted for Gemini photo editing (plain text).",
+        "The generated prompt is shown in a text area that the user can further edit manually.",
+        "Layout works on mobile and desktop (no horizontal overflow, form sections stack appropriately)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the single-page app shell and wire in the prompt-builder UI (no additional routes). Layout should be responsive (mobile-first stacking, desktop multi-column where appropriate) and include clearly separated sections for inputs and generated output."
+        },
+        {
+          "path": "frontend/src/components/prompt-builder/PromptBuilderPage.tsx",
+          "operation": "create",
+          "description": "Implement the main form UI with labeled fields: edit goal/description, subject details, desired style, lighting, composition/crop, color/tone, realism level, constraints (must not change), and optional negative instructions. Maintain structured state and trigger prompt generation/preview into an editable plain-text textarea."
+        },
+        {
+          "path": "frontend/src/components/prompt-builder/promptFormatter.ts",
+          "operation": "create",
+          "description": "Implement a deterministic formatter that consolidates the structured inputs into a single plain-text Gemini photo-editing prompt string (no external AI calls). Ensure empty fields are omitted cleanly and ordering is consistent."
+        },
+        {
+          "path": "frontend/src/components/prompt-builder/types.ts",
+          "operation": "create",
+          "description": "Define TypeScript types for the structured form state and defaults used by the prompt builder."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Add preset templates and an expandable Advanced section for optional parameters that influence prompt quality.",
+      "acceptanceCriteria": [
+        "User can select a preset template which pre-fills relevant fields and/or switches the form to an appropriate configuration.",
+        "An Advanced section can be expanded/collapsed and contains additional optional fields.",
+        "Switching presets does not break the generated prompt; user can still customize fields afterward."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/prompt-builder/presets.ts",
+          "operation": "create",
+          "description": "Define preset templates (Portrait Retouch, Background Remove/Replace, Product Photo Cleanup, Color Grade, Object Removal, Upscale/Sharpen) with field defaults and any per-preset guidance text."
+        },
+        {
+          "path": "frontend/src/components/prompt-builder/PromptBuilderPage.tsx",
+          "operation": "modify",
+          "description": "Add preset selection UI that applies preset defaults without preventing user overrides. Add an Advanced section (expand/collapse) containing optional fields: camera/lens metadata, aspect ratio, output quality notes, step-by-step edit instructions. Ensure the formatter incorporates these fields when present."
+        },
+        {
+          "path": "frontend/src/components/prompt-builder/AdvancedSection.tsx",
+          "operation": "create",
+          "description": "Create an Advanced section component with expand/collapse behavior. Use shadcn-ui components (e.g., Accordion/Collapsible) to support accessible disclosure UI. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Provide Copy, Download .txt, and Clear/Reset actions for the generated prompt and form.",
+      "acceptanceCriteria": [
+        "Copy button copies the current generated prompt text and shows a clear success state in the UI.",
+        "Download button saves a .txt file containing the current prompt text.",
+        "Reset clears inputs back to defaults (or current preset defaults) and clears the generated output as appropriate."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/prompt-builder/PromptActions.tsx",
+          "operation": "create",
+          "description": "Add action buttons for Copy to clipboard, Download as .txt, and Clear/Reset. Use shadcn-ui components (e.g., Button, Toast/Sonner if available) to provide a clear success state for Copy. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/prompt-builder/promptActions.ts",
+          "operation": "create",
+          "description": "Implement utilities for clipboard copy (with fallback handling), creating/downloading a .txt blob, and resetting builder state to either global defaults or current preset defaults."
+        },
+        {
+          "path": "frontend/src/components/prompt-builder/PromptBuilderPage.tsx",
+          "operation": "modify",
+          "description": "Wire the action bar to the editable generated prompt textarea and the form state. Reset should clear output and restore defaults appropriately."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Add Internet Identity sign-in UI and (when authenticated) allow saving prompts and managing per-user history (view/load, title/rename, delete).",
+      "acceptanceCriteria": [
+        "Unauthenticated users can generate prompts but cannot save them; UI clearly indicates sign-in to save.",
+        "Authenticated users can save a prompt with a title and timestamp.",
+        "A History section lists saved prompts for the signed-in user, supports loading a saved prompt back into the editor, and supports deleting entries.",
+        "Saved prompts persist across refresh/reload for the same Internet Identity."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/auth/LoginButton.tsx",
+          "operation": "create",
+          "description": "Implement Internet Identity login/logout UI using the existing useInternetIdentity hook and React Query cache clearing on logout per the authorization component guidance. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Prompt for a display name the first time a principal logs in (using getCallerUserProfile/saveCallerUserProfile) as required by the authorization component. Use shadcn-ui Dialog/Form components if available. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useUserProfile.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for getCallerUserProfile and saveCallerUserProfile, following the authorization component guidance to avoid profile-setup modal flash. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/usePromptHistory.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for listPrompts, getPrompt, savePrompt, and deletePrompt using the actor from useActor. Handle authorization failures gracefully and disable save/history queries when unauthenticated."
+        },
+        {
+          "path": "frontend/src/components/history/PromptHistory.tsx",
+          "operation": "create",
+          "description": "Create a History section that lists saved prompts for the signed-in user (title + timestamp), supports loading a selected prompt back into the editor, and supports deleting entries. Include a title editing/rename affordance; implement it by saving a new prompt with the updated title/content and deleting the original list item (within the current list ordering) when possible."
+        },
+        {
+          "path": "frontend/src/components/prompt-builder/SavePromptPanel.tsx",
+          "operation": "create",
+          "description": "Add a save UI that is visible/enabled only when authenticated: title input + Save action. When unauthenticated, show a clear sign-in-to-save callout. Use shadcn-ui Input/Button components as appropriate. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/prompt-builder/PromptBuilderPage.tsx",
+          "operation": "modify",
+          "description": "Wire in authenticated-only save panel and history section. Loading a saved prompt should populate the generated prompt textarea and (where feasible) restore form fields; at minimum, it must restore the editable prompt text and title context."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add header auth controls (LoginButton) and wire ProfileSetupModal display logic when authenticated and no profile exists. Ensure unauthenticated users still access the generator UI but cannot save."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Apply a distinctive warm-neutral theme across the app (avoid default blue/purple gradient) with consistent typography, spacing, and section hierarchy.",
+      "acceptanceCriteria": [
+        "App uses a consistent theme (e.g., warm neutral + accent) across form controls, buttons, and layout sections.",
+        "The visual design avoids a blue/purple-dominant palette.",
+        "Key sections (form, output, history) are visually separated with consistent spacing and hierarchy."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create the Tailwind entry CSS and set global theme tokens/variables (warm neutral background/surfaces with a distinct accent that is not blue/purple). Establish consistent base typography, focus rings, and section spacing utilities compatible with the existing Tailwind config (CSS variable-based color system)."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust/extend theme tokens as needed to support the warm-neutral palette and consistent component styling (keeping the CSS variable approach). Ensure defaults do not produce a blue/purple-dominant look."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Apply consistent layout styling: clearly separated cards/sections for the form, generated output, and history with coherent spacing and hierarchy using Tailwind utility classes."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Render generated static image assets (logo + hero illustration) from frontend/public/assets/generated in the UI.",
+      "acceptanceCriteria": [
+        "The app displays the generated logo in the header/navigation area.",
+        "The app displays a hero/illustration image in the main page layout.",
+        "Images are served as static assets from frontend/public/assets/generated (no backend image routing)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Render the logo in the header using the static asset at frontend/public/assets/generated/logo.dim_512x512.png and render the hero illustration in the main layout using frontend/public/assets/generated/hero.dim_1600x900.png. Ensure responsive sizing and that images remain static frontend assets (no upload/storage logic)."
+        },
+        {
+          "path": "frontend/src/components/layout/Header.tsx",
+          "operation": "create",
+          "description": "Create a header component that includes the generated logo (frontend/public/assets/generated/logo.dim_512x512.png), app title, and auth controls. Ensure layout works on small screens."
+        },
+        {
+          "path": "frontend/src/components/layout/Hero.tsx",
+          "operation": "create",
+          "description": "Create a hero component that displays the hero illustration (frontend/public/assets/generated/hero.dim_1600x900.png) alongside brief on-page guidance (attached to the required single-page UI; do not add a new route)."
+        }
+      ]
+    }
+  ]
+}

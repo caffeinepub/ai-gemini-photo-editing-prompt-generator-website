@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build a website that generates AI Gemini photo-editing prompts.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Minimal modern logo mark combining a camera aperture and a magic-wand sparkle in warm neutrals (logo.dim_512x512.png)\n- Wide hero illustration of a photo editing workspace with sliders and a prompt text panel, flat/vector style, warm neutral palette (hero.dim_1600x900.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-responsive-single-page-ui-that-lets-a-user-generate-a-gemini-photo-editing-prompt-from-structured-inputs-including-edit-goal-description-subject-details-desired-style-lighting-composition-crop-color-tone-realism-level-constraints-what-must-not-change-and-optional-negative-instructions-then-render-the-generated-prompt-as-editable-plain-text",
+      "title": "Create a responsive single-page UI that lets a user generate a Gemini photo-editing prompt from structured inputs, including: edit goal/description, subject details, desired style, lighting, composition/crop, color/tone, realism level, constraints (what must not change), and optional negative instructions; then render the generated prompt as editable plain text.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-prompt-quality-helpers-preset-templates-e-g-portrait-retouch-background-remove-replace-product-photo-cleanup-color-grade-object-removal-upscale-sharpen-and-an-advanced-section-for-optional-parameters-camera-lens-metadata-aspect-ratio-output-quality-notes-step-by-step-edit-instructions",
+      "title": "Add prompt quality helpers: preset templates (e.g., Portrait Retouch, Background Remove/Replace, Product Photo Cleanup, Color Grade, Object Removal, Upscale/Sharpen) and an advanced section for optional parameters (camera/lens metadata, aspect ratio, output quality notes, step-by-step edit instructions).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-actions-on-the-generated-prompt-copy-to-clipboard-download-as-txt-and-clear-reset-form",
+      "title": "Provide actions on the generated prompt: Copy to clipboard, Download as .txt, and Clear/Reset form.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-internet-identity-sign-in-ui-and-when-signed-in-allow-users-to-save-generated-prompts-to-their-account-and-view-manage-a-history-list-view-rename-title-delete",
+      "title": "Implement Internet Identity sign-in UI and, when signed in, allow users to save generated prompts to their account and view/manage a history list (view, rename/title, delete).",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-coherent-distinctive-visual-theme-and-apply-it-consistently-across-the-app-typography-spacing-color-palette-component-styling-theme-must-avoid-the-default-blue-purple-gradient-look",
+      "title": "Add a coherent, distinctive visual theme and apply it consistently across the app (typography, spacing, color palette, component styling). Theme must avoid the default blue/purple gradient look.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-generated-static-image-assets-logo-simple-hero-illustration-and-render-them-in-the-ui-from-frontend-public-assets-generated",
+      "title": "Add generated static image assets (logo + simple hero/illustration) and render them in the UI from frontend/public/assets/generated.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create an AI Gemini photo-editing prompt generator website",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Backend: add persistent storage in the single Motoko actor for per-user saved prompts, keyed by caller principal, with methods to create/list/get/delete prompts.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "AI Gemini photo-editing prompt generator website",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
